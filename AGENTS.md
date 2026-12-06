@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Game
+- The game is a prebuilt bundle in public/game; after editing, rename changed chunks (and update imports) so browsers drop cached copies (from the original repo); edit those JS files directly. Why: no original source exists.
+- Models over 9 MB live in Lovable Assets (src/assets/game) and the bundle points at their URLs. Why: large files can't be stored in the repo.
+- NPC steering and collision safety run locally every frame; the server-side AI route only supplies periodic high-level lane and pace suggestions, which local safety may reject. Why: steering must stay immediate and available when model calls fail.
+- The traffic model key `bmw` (spawned as `bmw-m3`) now loads the McLaren Senna (public/game/media/mclaren-senna-traffic.glb); the playable BMW M4 (`m4-competition`) is separate. Why: user replaced only the NPC BMW.
+- Traffic batches with split wheels (`userData.wheel`) spin them per car via `trafficWheels`/`setTrafficWheels` in render3d. Why: instanced traffic meshes otherwise freeze wheels and drop their offsets.
+- The Revuelto's in-cabin dash screens (`revDash`) are not created. Why: user asked to remove the floating radar screen and interior speedometer; the HUD speedometer stays.
